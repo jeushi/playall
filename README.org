@@ -1,0 +1,55 @@
+#+title: Playall
+#+author: [[https://github.com/jeushi][jeushi]]
+
+* [[file:assets/icon-32.png]] Playall
+
+A simple, customisable addon for [[https://www.firefox.com/en-US/][Firefox]] (and its many forks) to view all of a channel's content as a playlist.
+
+** Supported Channel Pages
+
+| Page      | Method        |
+|-----------+---------------|
+| Home      | Shelf button  |
+| Videos    | Chirp         |
+| Shorts    | Chirp         |
+| Playlists | Injected card |
+| Shows     | Injected card |
+|-----------+---------------|
+
+** 🛠️ Building & Testing Locally
+
+#+begin_quote
+*❗ Note:* All commands assume a Unix-like system (Linux, macOS, BSD, etc.).
+#+end_quote
+
+1. Zip the extension:
+
+   #+begin_src sh
+   mkdir -p bin
+   zip -X -r bin/playall.xpi manifest.json content.js popup.html popup.js icon.svg LICENSE
+   #+end_src
+
+2. Open =about:debugging#/runtime/this-firefox= in Firefox.
+3. Click *Load Temporary Add-on...* and select =bin/playall.xpi=.
+
+** 📸 Screenshots
+
+*** Shelf
+
+[[file:assets/shelf.png]]
+[[file:assets/shelf_hovered.png]]
+
+*** Chirp
+
+[[file:assets/chirp.png]]
+
+*** Card
+
+The card displays a thumbnail based on the channel you are watching. Here is [[https://www.youtube.com/@KSI/][KSI]], for example.
+
+[[file:assets/card.png]]
+
+
+** 📄 License
+
+Playall is released under the [[file:LICENSE][BSD 2-Clause License]].

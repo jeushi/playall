@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Playall",
+  "version": "1.0",
+  "description": "Play all for YouTube channel Home, Videos, Shorts, Live, and an uploads card in Shows and Playlists.",
+  "icons": { "48": "icon.svg" },
+  "permissions": ["storage"],
+  "action": { "default_title": "Playall", "default_popup": "popup.html", "default_icon": "icon.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-channel-play-all@local",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
